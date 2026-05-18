@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: smart-office-automation-api
+    env: python
+    plan: free
+    rootDir: .
+    buildCommand: pip install -r api/requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
